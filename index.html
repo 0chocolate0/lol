@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Campeones LoL Aleatorios</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0f24, #1c2959);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+            text-align: center;
+            width: 380px;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: #f0f0f0;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #4e7dff;
+            color: white;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #2e57d7;
+        }
+
+        #mensaje {
+            margin-top: 20px;
+            font-size: 18px;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Copiar campeones aleatorios</h2>
+
+        <button onclick="copiarCampeones()">Copiar</button>
+
+        <p id="mensaje">¡Campeones copiados!</p>
+    </div>
+
+    <script>
+        const campeones = [
+            "Aatrox","Ahri","Akali","Akshan","Alistar","Amumu","Anivia","Annie","Aphelios","Ashe",
+            "Aurelion Sol","Azir","Bardo","Bel'Veth","Blitzcrank","Brand","Braum","Briar","Caitlyn",
+            "Camille","Cassiopeia","Cho'Gath","Corki","Darius","Diana","Dr. Mundo","Draven",
+            "Ekko","Elise","Evelynn","Ezreal","Fiddlesticks","Fiora","Fizz","Galio","Gangplank",
+            "Garen","Gnar","Gragas","Graves","Hecarim","Heimerdinger","Illaoi","Irelia","Ivern",
+            "Janna","Jarvan IV","Jax","Jayce","Jhin","Jinx","K'Sante","Kai'Sa","Kalista","Karma",
+            "Karthus","Kassadin","Katarina","Kayle","Kayn","Kennen","Kha'Zix","Kindred","Kled",
+            "Kog'Maw","LeBlanc","Lee Sin","Leona","Lillia","Lissandra","Lucian","Lulu","Lux",
+            "Malphite","Malzahar","Maokai","Master Yi","Milio","Miss Fortune","Mordekaiser",
+            "Morgana","Naafiri","Nami","Nasus","Nautilus","Neeko","Nidalee","Nilah","Nocturne",
+            "Nunu y Willump","Olaf","Orianna","Ornn","Pantheon","Poppy","Pyke","Qiyana","Quinn",
+            "Rakan","Rammus","Rek'Sai","Rell","Renata Glasc","Renekton","Rengar","Riven","Rumble",
+            "Ryze","Samira","Sejuani","Senna","Seraphine","Sett","Shaco","Shen","Shyvana","Singed",
+            "Sion","Sivir","Skarner","Sona","Soraka","Swain","Sylas","Syndra","Tahm Kench","Taliyah",
+            "Talon","Taric","Teemo","Thresh","Tristana","Trundle","Tryndamere","Twisted Fate",
+            "Twitch","Udyr","Urgot","Varus","Vayne","Veigar","Vel'Koz","Vex","Vi","Viego","Viktor",
+            "Vladimir","Volibear","Warwick","Wukong","Xayah","Xerath","Xin Zhao","Yasuo","Yone",
+            "Yorick","Yuumi","Zac","Zed","Zeri","Ziggs","Zilean","Zoe","Zyra"
+        ];
+
+        function copiarCampeones() {
+            const cantidad = 5; 
+            let seleccion = [];
+
+            for (let i = 0; i < cantidad; i++) {
+                const aleatorio = campeones[Math.floor(Math.random() * campeones.length)];
+                seleccion.push(aleatorio);
+            }
+
+            const texto = seleccion.join(", ");
+
+            navigator.clipboard.writeText(texto)
+                .then(() => {
+                    const msg = document.getElementById("mensaje");
+                    msg.style.opacity = "1";
+
+                    setTimeout(() => {
+                        msg.style.opacity = "0";
+                    }, 2000);
+                });
+        }
+    </script>
+
+</body>
+</html>
